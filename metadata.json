@@ -1,0 +1,6 @@
+{
+  "name": "The Dubai Face",
+  "description": "A bespoke architectural showcase for high-end villas and luxury interior-exterior designs, featuring smooth transitions and heavy typography scaling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

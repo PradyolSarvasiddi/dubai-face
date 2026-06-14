@@ -1,0 +1,138 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=JetBrains+Mono:wght@400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Outfit", "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  --color-stone-950: #FCFCFB;
+  --color-stone-900: #F6F5F2;
+  --color-stone-850: rgba(0, 0, 0, 0.07);
+  --color-stone-800: rgba(0, 0, 0, 0.11);
+  --color-stone-750: rgba(0, 0, 0, 0.16);
+
+  --color-stone-600: rgba(12, 10, 9, 0.40);
+  --color-stone-500: rgba(12, 10, 9, 0.58);
+  --color-stone-400: rgba(12, 10, 9, 0.72);
+  --color-stone-300: #211F1D;
+  --color-stone-200: #131211;
+  --color-stone-100: #0C0A09;
+
+  --color-amber-500: #987B5B;
+  --color-amber-400: #7C6348;
+  --color-amber-600: #B29575;
+}
+
+body {
+  background-color: #F9F9F6;
+  color: #0C0A09;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #987B5B !important;
+  color: #FCFCFB !important;
+}
+
+/* Custom easing curves - Emil Kowalski philosophy */
+:root {
+  --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* GPU acceleration for animated elements */
+.will-change-transform {
+  will-change: transform;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Button active states - must feel responsive */
+button {
+  transition: transform 160ms var(--ease-out-strong),
+              box-shadow 200ms var(--ease-out-strong),
+              background-color 200ms var(--ease-out-strong),
+              color 200ms var(--ease-out-strong),
+              border-color 200ms var(--ease-out-strong);
+}
+
+button:active {
+  transform: scale(0.97);
+}
+
+/* Gate hover animations behind media query for touch devices */
+@media (hover: hover) and (pointer: fine) {
+  .hover-lift:hover {
+    transform: translateY(-4px);
+  }
+  .hover-scale:hover {
+    transform: scale(1.03);
+  }
+}
+
+/* Image reveal clip animation helper */
+.clip-reveal {
+  clip-path: inset(0 0 100% 0);
+  animation: clipReveal 1.2s var(--ease-in-out-strong) forwards;
+}
+
+@keyframes clipReveal {
+  to {
+    clip-path: inset(0 0 0% 0);
+  }
+}
+
+/* Smooth scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #F9F9F6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #987B5B;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7C6348;
+}
+
+/* Disable scroll-behavior since Lenis handles it */
+html {
+  scroll-behavior: auto !important;
+}
+
+/* Lenis smooth scroll */
+html.lenis, html.lenis body {
+  height: auto;
+}
+
+html.lenis {
+  overflow: hidden;
+}
+
+html.lenis body {
+  overflow: visible;
+}
+
+/* prefers-reduced-motion - keep opacity/color, remove movement */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mobile spacer for floating dock at bottom */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: 0;
+  }
+}
