@@ -24,10 +24,24 @@
   --color-amber-600: #B29575;
 }
 
+*,
+*::before,
+*::after {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  scroll-behavior: auto !important;
+  overflow-x: hidden;
+}
+
 body {
   background-color: #F9F9F6;
   color: #0C0A09;
   overflow-x: hidden;
+  width: 100%;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
@@ -35,21 +49,18 @@ body {
   color: #FCFCFB !important;
 }
 
-/* Custom easing curves - Emil Kowalski philosophy */
 :root {
   --ease-out-strong: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out-strong: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/* GPU acceleration for animated elements */
 .will-change-transform {
   will-change: transform;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
 }
 
-/* Button active states - must feel responsive */
 button {
   transition: transform 160ms var(--ease-out-strong),
               box-shadow 200ms var(--ease-out-strong),
@@ -62,7 +73,6 @@ button:active {
   transform: scale(0.97);
 }
 
-/* Gate hover animations behind media query for touch devices */
 @media (hover: hover) and (pointer: fine) {
   .hover-lift:hover {
     transform: translateY(-4px);
@@ -72,7 +82,6 @@ button:active {
   }
 }
 
-/* Image reveal clip animation helper */
 .clip-reveal {
   clip-path: inset(0 0 100% 0);
   animation: clipReveal 1.2s var(--ease-in-out-strong) forwards;
@@ -84,7 +93,6 @@ button:active {
   }
 }
 
-/* Smooth scrollbar styling */
 ::-webkit-scrollbar {
   width: 6px;
 }
@@ -102,37 +110,24 @@ button:active {
   background: #7C6348;
 }
 
-/* Disable scroll-behavior since Lenis handles it */
-html {
+/* Lenis */
+.lenis.lenis-smooth {
   scroll-behavior: auto !important;
 }
 
-/* Lenis smooth scroll */
-html.lenis, html.lenis body {
-  height: auto;
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
 
-html.lenis {
+.lenis.lenis-stopped {
   overflow: hidden;
 }
 
-html.lenis body {
-  overflow: visible;
-}
-
-/* prefers-reduced-motion - keep opacity/color, remove movement */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-/* Mobile spacer for floating dock at bottom */
-@media (max-width: 767px) {
-  body {
-    padding-bottom: 0;
   }
 }

@@ -105,34 +105,34 @@ export default function About({ onLearnMore }: AboutProps) {
   };
 
   return (
-    <section ref={sectionRef} id="about" className="py-5 md:py-16 bg-[#F9F9F6] font-sans px-4 sm:px-6">
+    <section ref={sectionRef} id="about" className="py-12 md:py-28 bg-[#F9F9F6] font-sans px-6 md:px-8">
       <div className="max-w-7xl mx-auto">
-        <div ref={ribbonRef} className="grid grid-cols-1 md:grid-cols-3 border-y border-zinc-200 py-3 md:py-4 mb-4 md:mb-10 text-center md:text-left gap-2 md:gap-4">
-          <div className="text-xs uppercase font-mono tracking-widest text-[#7C6348] font-semibold">
+        <div ref={ribbonRef} className="flex flex-col md:grid md:grid-cols-3 border-y border-zinc-200 py-3 mb-8 md:mb-12 text-center md:text-left gap-2 md:gap-3">
+          <div className="text-[11px] uppercase font-mono tracking-widest text-[#7C6348] font-semibold">
             THE DUBAI FACE
           </div>
-          <div className="text-xs uppercase font-mono tracking-widest text-zinc-400 flex items-center justify-center gap-2">
+          <div className="text-[11px] uppercase font-mono tracking-widest text-zinc-400 flex items-center justify-center gap-2">
             <span>SCROLL DOWN</span>
             <ArrowDown size={12} className="animate-bounce" />
           </div>
-          <div className="text-xs uppercase font-mono tracking-widest text-[#7C6348] md:text-right font-semibold">
+          <div className="text-[11px] uppercase font-mono tracking-widest text-[#7C6348] md:text-right font-semibold">
             ESTABLISHED IN 2005
           </div>
         </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 md:gap-8 items-start">
+        <div className="flex flex-col lg:grid lg:grid-cols-12 gap-8 lg:gap-8 items-start">
           <div className="lg:col-span-7 flex flex-col justify-between h-full">
             <div>
-              <span className="about-heading-line text-[12px] uppercase font-mono tracking-[0.25em] text-zinc-400 font-bold block mb-3">
+              <span className="about-heading-line text-[11px] uppercase font-mono tracking-[0.25em] text-zinc-400 font-bold block mb-3">
                 (01) About Us
               </span>
               <div ref={headingRef}>
-                <h2 className="about-heading-line text-3xl sm:text-4xl md:text-[45px] leading-[1.1] font-serif text-zinc-900 font-semibold tracking-tight max-w-xl">
+                <h2 className="about-heading-line text-[28px] sm:text-4xl md:text-[45px] leading-[1.1] font-serif text-zinc-900 font-semibold tracking-tight max-w-xl">
                   Experience Luxury Like Never Before
                 </h2>
               </div>
 
-              <div ref={textRef} className="mt-4 md:mt-6 border-l-2 border-zinc-300 pl-4 md:pl-6 text-zinc-600 font-sans leading-relaxed text-sm md:text-base space-y-3 md:space-y-4 font-light">
+              <div ref={textRef} className="mt-6 border-l-2 border-zinc-300 pl-5 md:pl-6 text-zinc-600 font-sans leading-relaxed text-[14px] md:text-base space-y-4 font-light">
                 <p className="about-paragraph">
                   It all started with a sketch on a coffee-stained napkin. Our founder, Oliver Vance, had a vision—a dream of building not just structures, but genuine multi-sensory experiences.
                 </p>
@@ -145,7 +145,7 @@ export default function About({ onLearnMore }: AboutProps) {
               </div>
             </div>
 
-            <div className="mt-6 md:mt-8">
+            <div className="mt-8">
               <button
                 onClick={onLearnMore}
                 className="px-6 py-3 bg-zinc-950 hover:bg-zinc-800 text-white font-sans font-bold rounded-lg text-xs tracking-widest uppercase transition-all duration-200 shadow-sm cursor-pointer active:scale-[0.98]"
@@ -198,7 +198,7 @@ export default function About({ onLearnMore }: AboutProps) {
           </div>
         </div>
 
-        <div ref={metricsRef} className="grid grid-cols-1 md:grid-cols-3 gap-3 md:gap-8 mt-6 md:mt-12 pt-5 md:pt-10 border-t border-zinc-200">
+        <div ref={metricsRef} className="grid grid-cols-1 sm:grid-cols-3 gap-4 md:gap-8 mt-10 md:mt-16 pt-8 md:pt-10 border-t border-zinc-200">
           {METRICS.map((metric) => (
             <div
               key={metric.label}

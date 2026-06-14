@@ -63,45 +63,38 @@ export default function WhyChooseUs() {
   }, []);
 
   return (
-    <section ref={sectionRef} id="why-choose" className="py-5 md:py-16 bg-[#F9F9F6] px-4 sm:px-6 font-sans">
+    <section ref={sectionRef} id="why-choose" className="py-12 md:py-28 bg-[#F9F9F6] px-6 md:px-8 font-sans">
       <div className="max-w-7xl mx-auto">
-        <div ref={headingRef} className="mb-4 md:mb-10 max-w-2xl">
+        <div ref={headingRef} className="mb-7 md:mb-12 max-w-2xl">
           <span className="why-label text-[10px] uppercase font-mono tracking-[0.3em] text-zinc-500 font-bold block mb-2">
             Why Choose Us
           </span>
-          <h2 className="why-heading text-3xl sm:text-4xl md:text-5xl font-serif text-zinc-900 font-bold tracking-tight">
-            WHERE EXCELLENCE <br /> IS STANDARD.
+          <h2 className="why-heading text-[28px] sm:text-4xl md:text-5xl font-serif text-zinc-900 font-bold tracking-tight leading-tight">
+            WHERE EXCELLENCE<br />IS STANDARD.
           </h2>
-          <p className="why-desc mt-4 text-zinc-600 text-sm font-sans font-light leading-relaxed">
-            By combining visionary architecture with premium materials, we craft environments designed to stand the test of time. Here is the framework guiding every creation.
+          <p className="why-desc mt-4 text-zinc-600 text-[14px] md:text-sm font-sans font-light leading-relaxed">
+            By combining visionary architecture with premium materials, we craft environments designed to stand the test of time.
           </p>
 
-          <div className="mt-4 md:mt-10 flex items-center gap-3 md:gap-6">
-            <div className="h-[1px] w-16 bg-zinc-300" />
-            <span className="text-xs uppercase font-mono tracking-[0.3em] text-[#7C6348] font-semibold">
-              Discovering the Art of Living
-            </span>
-            <div className="h-[1px] w-16 bg-zinc-300" />
-          </div>
         </div>
 
-        <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
+        <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
           {WHY_CHOOSE_US.map((item, index) => (
             <div
               key={item.id}
-              className={`why-card p-5 sm:p-8 rounded-xl md:rounded-2xl bg-white border border-zinc-200 shadow-[0_20px_50px_rgba(0,0,0,0.03)] hover:border-zinc-400 transition-all flex flex-col justify-between group cursor-default relative overflow-hidden min-h-[200px] md:min-h-[260px] will-change-transform ${
+              className={`why-card p-6 md:p-8 rounded-2xl bg-white border border-zinc-200 shadow-[0_20px_50px_rgba(0,0,0,0.03)] hover:border-zinc-400 transition-all flex flex-col justify-between group cursor-default relative overflow-hidden min-h-[220px] md:min-h-[260px] will-change-transform ${
                 index === 3 ? "lg:col-span-2" : ""
               }`}
             >
               <div className="absolute top-0 right-0 w-24 h-24 bg-zinc-900/5 rounded-full blur-2xl group-hover:bg-[#987B5B]/10 transition-all duration-700" />
               <div>
-                <div className="text-sm font-mono text-zinc-400 font-bold tracking-widest mb-6">
+                <div className="text-sm font-mono text-zinc-400 font-bold tracking-widest mb-5">
                   {item.index}
                 </div>
                 <h3 className="text-lg md:text-xl font-serif text-zinc-900 font-semibold tracking-tight transition-colors">
                   {item.title}
                 </h3>
-                <p className="mt-3 text-zinc-600 text-xs md:text-sm font-light leading-relaxed">
+                <p className="mt-3 text-zinc-600 text-[13px] md:text-sm font-light leading-relaxed">
                   {item.description}
                 </p>
               </div>

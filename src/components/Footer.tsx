@@ -85,7 +85,7 @@ export default function Footer({ onOpenConsultation }: FooterProps) {
       <InteractiveCTA onOpenConsultation={onOpenConsultation} />
       <LogoMarquee />
 
-      <footer ref={footerRef} className="relative bg-zinc-950 text-zinc-100 px-4 sm:px-6 pt-8 md:pt-16 pb-8 md:pb-12 font-sans overflow-hidden">
+      <footer ref={footerRef} className="relative bg-zinc-950 text-zinc-100 px-6 md:px-8 pt-10 md:pt-16 pb-24 md:pb-12 font-sans overflow-hidden">
         <div className="absolute inset-x-0 bottom-0 pointer-events-none select-none z-0 overflow-hidden h-48 md:h-64 flex items-end justify-center">
           <span ref={bigTextRef} className="text-[14vw] font-serif font-bold text-zinc-100/[0.02] tracking-[0.05em] uppercase leading-none select-none">
             DUBAI FACE
@@ -93,14 +93,14 @@ export default function Footer({ onOpenConsultation }: FooterProps) {
         </div>
 
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 pb-6 md:pb-12 border-b border-zinc-800">
-            <div className="footer-col md:col-span-4 space-y-6">
+          <div className="flex flex-col md:grid md:grid-cols-12 gap-8 md:gap-10 pb-8 md:pb-12 border-b border-zinc-800">
+            <div className="footer-col md:col-span-4 space-y-5">
               <div ref={logoRef} className="flex flex-col uppercase select-none">
                 <span className="text-[10px] leading-tight font-sans tracking-[0.2em] text-zinc-400">The</span>
                 <span className="text-2xl font-serif font-bold tracking-wider text-zinc-100">DUBAI</span>
                 <span className="text-xs font-mono font-medium tracking-[0.380em] text-zinc-400 leading-tight">FACE</span>
               </div>
-              <p className="text-zinc-400 text-xs md:text-sm font-light max-w-sm leading-relaxed">
+              <p className="text-zinc-400 text-[13px] md:text-sm font-light max-w-sm leading-relaxed">
                 Sculpting high-end, award-winning residential villas and master planned environments across international shores since 2005.
               </p>
               <div className="flex items-center gap-3">
@@ -116,20 +116,20 @@ export default function Footer({ onOpenConsultation }: FooterProps) {
               </div>
             </div>
 
-            <div className="footer-col md:col-span-5 space-y-6">
-              <h4 className="text-xs uppercase tracking-widest font-mono text-zinc-500 font-bold border-b border-zinc-900 pb-2">
+            <div className="footer-col md:col-span-5 space-y-5">
+              <h4 className="text-[11px] uppercase tracking-widest font-mono text-zinc-500 font-bold border-b border-zinc-900 pb-2">
                 CONTACT DETAILS
               </h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div className="grid grid-cols-2 gap-6">
                 <div className="space-y-3">
                   <span className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block">Offices</span>
-                  <p className="text-zinc-300 text-xs leading-relaxed font-light">
+                  <p className="text-zinc-300 text-[12px] md:text-xs leading-relaxed font-light">
                     Yaffa, Palestine<br />Dubai Marina, UAE<br />Costa del Sol, ESP
                   </p>
                 </div>
                 <div className="space-y-3">
                   <span className="text-[10px] uppercase font-mono tracking-wider text-zinc-400 block">Inquiries</span>
-                  <p className="text-zinc-300 text-xs font-light">
+                  <p className="text-zinc-300 text-[12px] md:text-xs font-light">
                     contact@thedubaiface.com<br />+972-56-618-3881
                   </p>
                 </div>
@@ -137,7 +137,7 @@ export default function Footer({ onOpenConsultation }: FooterProps) {
             </div>
 
             <div className="footer-col md:col-span-3 space-y-4">
-              <h4 className="text-xs uppercase tracking-widest font-mono text-zinc-500 font-bold border-b border-zinc-900 pb-2">
+              <h4 className="text-[11px] uppercase tracking-widest font-mono text-zinc-500 font-bold border-b border-zinc-900 pb-2">
                 ACQUISITIONS
               </h4>
               <p className="text-zinc-400 text-[11px] leading-relaxed">
@@ -153,8 +153,8 @@ export default function Footer({ onOpenConsultation }: FooterProps) {
             </div>
           </div>
 
-          <div className="flex flex-col md:flex-row items-center justify-between gap-3 md:gap-4 pt-5 md:pt-8 relative z-10 text-zinc-500 text-xs font-light">
-            <div className="flex flex-wrap justify-center md:justify-start gap-x-8 gap-y-2">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6 md:gap-4 pt-8 relative z-10 text-zinc-500 text-xs font-light">
+            <div className="flex flex-wrap justify-center md:justify-start gap-x-6 gap-y-2">
               {["home", "about", "services", "projects"].map((id) => (
                 <button
                   key={id}

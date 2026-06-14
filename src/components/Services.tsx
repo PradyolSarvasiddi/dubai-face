@@ -69,14 +69,14 @@ export default function Services({ onDiscoverMore }: ServicesProps) {
   const currentService = SERVICES[activeIndex];
 
   return (
-    <section ref={sectionRef} id="services" className="py-5 md:py-16 bg-[#F9F9F6] px-4 sm:px-6 font-sans">
+    <section ref={sectionRef} id="services" className="py-12 md:py-28 bg-[#F9F9F6] px-6 md:px-8 font-sans">
       <div className="max-w-7xl mx-auto">
-        <div ref={headingRef} className="text-center mb-4 md:mb-10">
-          <span className="services-label text-xs uppercase font-mono tracking-widest text-zinc-500 font-bold block mb-2">
+        <div ref={headingRef} className="text-center mb-7 md:mb-12">
+          <span className="services-label text-[11px] uppercase font-mono tracking-widest text-zinc-500 font-bold block mb-2">
             Bespoke Solutions
           </span>
-          <h2 className="services-title text-3xl sm:text-4xl md:text-5xl font-serif text-zinc-900 font-bold mt-2 tracking-tight">
-            LUXURY LIVING, DESIGNED <br className="hidden sm:block" /> TO PERFECTION
+          <h2 className="services-title text-[26px] sm:text-4xl md:text-5xl font-serif text-zinc-900 font-bold mt-2 tracking-tight leading-tight">
+            LUXURY LIVING, DESIGNED<br className="hidden sm:block" /> TO PERFECTION
           </h2>
           <div className="w-16 h-[1px] bg-zinc-300 mx-auto mt-6" />
         </div>
@@ -88,8 +88,8 @@ export default function Services({ onDiscoverMore }: ServicesProps) {
             </span>
           </div>
 
-          <div ref={carouselRef} className="col-span-12 lg:col-span-10 grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 items-center bg-white p-4 sm:p-6 md:p-10 rounded-2xl md:rounded-3xl border border-zinc-200 shadow-[0_20px_50px_rgba(0,0,0,0.03)] min-h-[360px] md:min-h-[460px]">
-            <div className="md:col-span-5 flex flex-col justify-between h-full space-y-4 md:space-y-6">
+          <div ref={carouselRef} className="col-span-12 lg:col-span-10 flex flex-col md:grid md:grid-cols-12 gap-6 md:gap-8 items-stretch bg-white p-5 md:p-10 rounded-2xl md:rounded-3xl border border-zinc-200 shadow-[0_20px_50px_rgba(0,0,0,0.03)]">
+            <div className="md:col-span-5 flex flex-col justify-between space-y-5 md:space-y-6">
               <div>
                 <div className="font-mono text-xs uppercase tracking-widest text-zinc-400 font-bold mb-2">
                   {currentService.index}
@@ -102,36 +102,34 @@ export default function Services({ onDiscoverMore }: ServicesProps) {
                     exit={{ opacity: 0, y: -30, filter: "blur(4px)" }}
                     transition={{ duration: 0.5, ease: [0.25, 1, 0.5, 1] }}
                   >
-                    <h3 className="text-2xl sm:text-3xl font-serif text-zinc-900 font-semibold tracking-tight">
+                    <h3 className="text-[22px] sm:text-3xl font-serif text-zinc-900 font-semibold tracking-tight">
                       {currentService.title}
                     </h3>
-                    <p className="mt-3 md:mt-4 text-zinc-600 text-xs sm:text-sm leading-relaxed font-light">
+                    <p className="mt-3 text-zinc-600 text-[13px] md:text-sm leading-relaxed font-light">
                       {currentService.description}
                     </p>
                   </motion.div>
                 </AnimatePresence>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4 border-t border-zinc-100">
+              <div className="flex items-center gap-3 pt-4 border-t border-zinc-100">
                 <button
                   onClick={() => onDiscoverMore(currentService.title)}
-                  className="px-6 py-3 bg-zinc-950 hover:bg-zinc-800 text-white font-sans font-semibold text-xs tracking-widest uppercase rounded-lg transition-all duration-200 flex items-center justify-center gap-2 group cursor-pointer active:scale-[0.98]"
+                  className="flex-1 md:flex-none px-5 py-3 bg-zinc-950 hover:bg-zinc-800 text-white font-sans font-semibold text-[11px] tracking-widest uppercase rounded-lg transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer active:scale-[0.98]"
                 >
                   <span>Discover More</span>
-                  <Eye size={14} className="group-hover:scale-110 transition-transform" />
+                  <Eye size={14} />
                 </button>
-                <div className="flex items-center justify-center gap-2">
-                  <button onClick={handlePrev} className="p-3 bg-[#F9F9F6] hover:bg-zinc-100 border border-zinc-200 text-zinc-950 rounded-full transition-colors duration-200 cursor-pointer active:scale-[0.95]" aria-label="Previous service">
-                    <ArrowLeft size={14} />
-                  </button>
-                  <button onClick={handleNext} className="p-3 bg-[#F9F9F6] hover:bg-zinc-100 border border-zinc-200 text-zinc-950 rounded-full transition-colors duration-200 cursor-pointer active:scale-[0.95]" aria-label="Next service">
-                    <ArrowRight size={14} />
-                  </button>
-                </div>
+                <button onClick={handlePrev} className="p-3 bg-[#F9F9F6] hover:bg-zinc-100 border border-zinc-200 text-zinc-950 rounded-full transition-colors duration-200 cursor-pointer active:scale-[0.95]" aria-label="Previous service">
+                  <ArrowLeft size={14} />
+                </button>
+                <button onClick={handleNext} className="p-3 bg-[#F9F9F6] hover:bg-zinc-100 border border-zinc-200 text-zinc-950 rounded-full transition-colors duration-200 cursor-pointer active:scale-[0.95]" aria-label="Next service">
+                  <ArrowRight size={14} />
+                </button>
               </div>
             </div>
 
-            <div className="md:col-span-7 h-48 sm:h-64 md:h-96 rounded-xl md:rounded-2xl overflow-hidden shadow-sm relative border border-zinc-200">
+            <div className="md:col-span-7 h-56 sm:h-64 md:h-96 rounded-xl md:rounded-2xl overflow-hidden shadow-sm relative border border-zinc-200">
               <AnimatePresence mode="wait">
                 <motion.img
                   key={activeIndex}
@@ -146,7 +144,7 @@ export default function Services({ onDiscoverMore }: ServicesProps) {
                 />
               </AnimatePresence>
               <div className="absolute inset-0 bg-gradient-to-t from-zinc-950/15 via-transparent to-transparent" />
-              <div className="absolute bottom-4 right-4 flex gap-1.5 bg-zinc-950/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
+              <div className="absolute bottom-3 right-3 md:bottom-4 md:right-4 flex gap-1.5 bg-zinc-950/80 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/10">
                 {SERVICES.map((_, i) => (
                   <button
                     key={i}
