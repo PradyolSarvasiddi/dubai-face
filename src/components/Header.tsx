@@ -5,7 +5,6 @@ import {
   IconInfoCircle,
   IconApps,
   IconBuildingSkyscraper,
-  IconTrophy,
   IconMessageCircle,
   IconCalendarEvent,
 } from "@tabler/icons-react";
@@ -58,12 +57,6 @@ export default function Header({ onOpenConsultation, activeSection }: HeaderProp
       icon: <IconBuildingSkyscraper className="h-full w-full text-zinc-600" />,
       href: "#",
       onClick: () => handleScrollTo("projects"),
-    },
-    {
-      title: "Why Choose Us",
-      icon: <IconTrophy className="h-full w-full text-zinc-600" />,
-      href: "#",
-      onClick: () => handleScrollTo("why-choose"),
     },
     {
       title: "Testimonials",

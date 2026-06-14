@@ -3,7 +3,6 @@ import Header from "./components/Header";
 import Hero from "./components/Hero";
 import About from "./components/About";
 import Services from "./components/Services";
-import WhyChooseUs from "./components/WhyChooseUs";
 import Projects from "./components/Projects";
 import Testimonials from "./components/Testimonials";
 import Footer from "./components/Footer";
@@ -25,7 +24,7 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const sections = ["home", "about", "services", "why-choose", "projects", "testimonials"];
+    const sections = ["home", "about", "services", "projects", "testimonials"];
     const observerOptions = {
       root: null,
       rootMargin: "-40% 0px -50% 0px",
@@ -81,7 +80,6 @@ export default function App() {
               <About onLearnMore={handleGeneralInquiry} />
               <Services onDiscoverMore={handlePropertyInquiry} />
               <Marquee text="Waterfront Estates  •  Sand Cliffs  •  Symmetry & Light  •  Nature Integration  •  Modern Masterpieces" speed={40} direction="right" />
-              <WhyChooseUs />
               <Projects onProjectInquiry={handlePropertyInquiry} />
               <Testimonials />
             </main>
